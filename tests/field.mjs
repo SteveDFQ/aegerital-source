@@ -1,0 +1,23 @@
+import { createRequire } from 'module'; import fs from 'fs';
+const { chromium } = createRequire('C:/Users/Stefan/AppData/Roaming/npm/node_modules/@playwright/cli/package.json')('playwright-core');
+const b = await chromium.launch({ channel: 'chrome', headless: true, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }), bad = [], ok = (c, t) => console.log(c ? 'ok  ' : 'FAIL', t);
+const U = 'http://127.0.0.1:8765/aegerital/';
+const p = await b.newPage({ viewport: { width: 1300, height: 820 }, acceptDownloads: true });
+p.on('pageerror', (e) => bad.push(e.message)); p.on('console', (m) => m.type() === 'error' && bad.push(m.text())); p.on('response', (r) => r.status() >= 400 && bad.push(r.status() + r.url()));
+await p.goto(U); await p.waitForFunction(() => document.querySelector('#result dl'), null, { timeout: 30000 }); await p.waitForTimeout(3500);
+const res = () => p.locator('#result').innerText();
+const r10 = await res(); console.log(r10.replace(/\n/g, ' | ')); await p.screenshot({ path: 'work/f1.png' });
+await p.locator('#width').fill('6'); await p.waitForTimeout(1500); const r50 = await res(); ok(r50 !== r10 && /50 m strip/.test(r50), 'slider to 50 m: ' + r50.split('\n').slice(1, 3).join(' | ')); ok(p.url().includes('w=50'), 'width in the address');
+await p.locator('#width').fill('2'); await p.waitForTimeout(800);
+await p.locator('#draw').click(); await p.waitForTimeout(900); ok((await p.locator('#draw').innerText()) === 'Finish', 'draw mode on, shows map only: ' + p.url().includes('show=map'));
+for (const [x, y] of [[700, 250], [950, 260], [980, 520], [720, 560]]) { await p.mouse.click(x, y); await p.waitForTimeout(350); }
+await p.mouse.click(701, 251); await p.waitForTimeout(1500); const rd = await res(); ok(/Your field/.test(rd), 'own field drawn: ' + rd.split('\n').slice(0, 2).join(' | '));
+const [dl] = await Promise.all([p.waitForEvent('download'), p.locator('#gj').click()]); const f = 'work/' + dl.suggestedFilename(); await dl.saveAs(f); const g = JSON.parse(fs.readFileSync(f)); ok(g.features[0].properties.part === 'field' && g.features.length > 1, `GeoJSON ${dl.suggestedFilename()}: ${g.features.length} features, field ${JSON.stringify(g.features[0].properties).slice(0, 120)}`);
+await p.evaluate(() => { window.print = () => { window.__printed = true; }; });
+await p.locator('#pdf').click(); await p.waitForFunction(() => window.__printed, null, { timeout: 30000 }); ok(true, 'PDF button reaches print');
+ok(await p.evaluate(() => document.querySelector('#print').classList.contains('portrait') && /portrait/.test(document.querySelector('#pagesize').textContent)), 'tall field gets a portrait page');
+await p.emulateMedia({ media: 'print' }); await p.pdf({ path: 'work/field-check.pdf', preferCSSPageSize: true, printBackground: true }); await p.screenshot({ path: 'work/print.png', fullPage: true }); await p.emulateMedia({ media: 'screen' });
+const m = await b.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 }); m.on('pageerror', (e) => bad.push('phone ' + e.message));
+await m.goto(U); await m.waitForFunction(() => document.querySelector('#result dl'), null, { timeout: 30000 }); await m.waitForTimeout(3000);
+ok(await m.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'phone: no sideways scroll'); ok(await m.evaluate(() => !document.querySelector('.maplibregl-compact-show')), 'phone: sources folded'); await m.screenshot({ path: 'work/fm.png' });
+console.log('ISSUES', bad); await b.close();

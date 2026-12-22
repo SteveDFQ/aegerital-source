@@ -1,0 +1,87 @@
+  <section class="project" id="aegerital">
+    <div class="ph">
+      <div>
+        <div class="kicker">Project 03</div>
+        <h2>Ägerital: from photo to map</h2>
+      </div>
+    </div>
+    <div class="tags"><span>LiDAR</span><span>Feature detection</span><span>GL style specification</span><span>Symbolic 3D</span><span>Relief shading</span><span>Symbol design</span><span>Print layout</span><span>swisstopo open data</span></div>
+
+    <figure class="hero">
+      <a href="aegerital/"><img src="img/ae_compare.jpg" alt="Aerial photo on the left and the drawn map of the same valley on the right, with a line to drag between them" loading="eager"></a>
+      <figcaption>Drag the line and the photo becomes a map. Then check how much of a field can be fertilised. Four square kilometres of the Ägeri valley, Switzerland.</figcaption>
+    </figure>
+    <div class="cta">
+      <a class="btn primary" href="aegerital/">Open the map →</a>
+      <a class="btn" href="aegerital/?view=3d&amp;show=map#16.35/47.1262/8.5690/-52/67">See it in 3D</a>
+      <a class="btn" href="aegerital/style.js" target="_blank">Style source</a>
+      <a class="btn" href="https://github.com/SteveDFQ/aegerital-source" target="_blank" rel="noopener">Code on GitHub</a>
+    </div>
+
+    <figure class="hero" style="margin-top:26px">
+      <a href="aegerital/"><img src="img/ae_tool.jpg" alt="The map with a field drawn next to a stream, the hatched strip along it and a panel with a width slider and the hectares that can be fertilised" loading="lazy"></a>
+      <figcaption>What it is for: draw a field, set the strip along streams, hedges and woods from 3 to 50 m, and see how many hectares can be fertilised.</figcaption>
+    </figure>
+
+    <figure class="hero" style="margin-top:26px">
+      <a href="aegerital/?view=3d&amp;show=map#16.35/47.1262/8.5690/-52/67"><img src="img/ae_3d.jpg" alt="3D view of pastures, farms, orchards and forest, with every tree as a small model" loading="lazy"></a>
+      <figcaption>@TREES@ trees, each standing where the LiDAR found it, at its own height and crown width.</figcaption>
+    </figure>
+    <div class="grid2">
+      <figure class="card"><a href="aegerital/?show=map#17.8/47.1277/8.5806"><img src="img/ae_close.jpg" alt="Close view of an orchard with tree symbols, farm buildings and a stream" loading="lazy"></a>
+        <figcaption>Close up: orchard, broadleaf and conifer have their own symbols, all lit from the north-west like the relief.</figcaption></figure>
+      <figure class="card"><a href="aegerital/?show=map#14.4/47.1308/8.5722"><img src="img/ae_sheet.jpg" alt="The whole map sheet with village, pastures and woods" loading="lazy"></a>
+        <figcaption>Far out: the same symbols shrink into texture, and relief and names take over.</figcaption></figure>
+      <figure class="card"><a href="aegerital/?view=3d&amp;show=map#17.1/47.1258/8.5607/-75/64"><img src="img/ae_forest.jpg" alt="Forest edge in 3D with conifers and broadleaf trees" loading="lazy"></a>
+        <figcaption>The forest edge in 3D. Conifers and broadleaf trees are told apart by their colour in the spring photo.</figcaption></figure>
+      <figure class="card"><a href="aegerital/"><img src="img/ae_print.jpg" alt="An A4 field check sheet with the map, the strip, a scale bar, a legend and the areas" loading="lazy"></a>
+        <figcaption>The PDF it makes: an A4 sheet with the field, the strip, scale, legend and areas. The same field also downloads as GeoJSON.</figcaption></figure>
+    </div>
+
+    <div class="cols">
+      <div>
+        <h3>What it is for</h3>
+        <p>Farmers can't spread fertiliser right next to streams, hedges and woods, so it doesn't wash into the water. Swiss law asks for at least 3 m, and plenty of farms keep a wider strip. This map shows that strip on the ground and tells you how much of a field is left to fertilise. It's a planning aid, not a legal survey.</p>
+        <h3>How to use it</h3>
+        <ol>
+          <li>Drag the white line to compare the aerial photo with the map.</li>
+          <li>Move the slider to set the strip anywhere from 3 to 50 m. The hatched area and the numbers follow.</li>
+          <li>Click <em>Draw your field</em>, click the corners of a field, then click the first corner again to close it.</li>
+          <li>Save the result as an A4 PDF map, or as GeoJSON to open in QGIS.</li>
+        </ol>
+        <p>Tilt the map with a right-drag (or two fingers on a phone) and it switches to 3D.</p>
+        <details class="more">
+        <summary>How it works and how it was made</summary>
+        <h3>How it works</h3>
+        <ol>
+          <li><strong>Heights.</strong> Take the LiDAR surface, subtract the bare ground, and what's left is the height of everything standing on it.</li>
+          <li><strong>Trees.</strong> Simple rules on height, size, shape and colour sort that into single trees, hedges and woods. The colour in the photo tells conifers from broadleaf trees. There's no trained model, so every decision can be traced back.</li>
+          <li><strong>Checks.</strong> The detection finds @FOUND@% of the @OFFICIAL@ single trees on the official Swiss map, within 4 m. I also went through 100 points by hand in QGIS: in a random sample, 84 of 86 were real trees, and the doubtful ones were corrected from my review.</li>
+          <li><strong>The strip.</strong> Streams, hedges and woods are buffered at seven widths. For a field you draw, the page counts the grassland inside and outside the strip on a 1 m grid. Across the whole sheet, a 10 m strip takes @ZONE@ of @GRASS@ ha of grassland.</li>
+          <li><strong>The look.</strong> Tree symbols are sized in metres, so a crown covers the same ground at every zoom. The colours come from the valley itself, the relief is lit from the north-west, and outside the sheet MapTiler Planet carries the map on in quieter tones.</li>
+        </ol>
+        <h3>How it was made</h3>
+        <p>The tree detection builds on a pasture survey pipeline a friend made. I brought it to Swiss open data and built the map and the field check on top of it, with AI assistance. I checked 100 points by hand in QGIS and shaped how the tool works, with feedback from my friend. Mistakes found and fixed along the way: roofs counted as trees, bare spring trees passing for conifers, and trees on a stream bank drawn as an orchard.</p>
+        </details>
+      </div>
+      <aside class="facts">
+        <h3>Facts</h3>
+        <dl>
+          <dt>Area</dt><dd>2 × 2 km, @LOW@ to @HIGH@ m above sea level</dd>
+          <dt>Trees</dt><dd>@TREES@, of which @CON@ conifers</dd>
+          <dt>Orchards</dt><dd>@ORCH@</dd>
+          <dt>Field check</dt><dd>Strip of 3 to 50 m, areas on a 1 m grid, A4 PDF and GeoJSON</dd>
+          <dt>Tools</dt><dd>Python (SciPy, scikit-image, Shapely), GDAL, QGIS, MapLibre GL JS 6, three.js</dd>
+        </dl>
+        <h3>Data</h3>
+        <dl>
+          <dt>Photo</dt><dd>SWISSIMAGE 10 cm, 2025</dd>
+          <dt>Heights</dt><dd>swissSURFACE3D 2024 and swissALTI3D 2026, 0.5 m</dd>
+          <dt>Base layers</dt><dd>Buildings, roads, streams: swisstopo base map</dd>
+          <dt>Around it</dt><dd>MapTiler Planet v4 and terrain-RGB v2</dd>
+          <dt>Source</dt><dd>© swisstopo, © MapTiler, © OpenStreetMap contributors</dd>
+        </dl>
+      </aside>
+    </div>
+  </section>
+

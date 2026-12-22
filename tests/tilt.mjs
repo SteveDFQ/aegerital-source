@@ -1,0 +1,13 @@
+import { createRequire } from 'module';
+const { chromium } = createRequire('C:/Users/Stefan/AppData/Roaming/npm/node_modules/@playwright/cli/package.json')('playwright-core');
+const b = await chromium.launch({ channel: 'chrome', headless: true }), bad = [], ok = (c, t) => console.log(c ? 'ok  ' : 'FAIL', t);
+const p = await b.newPage({ viewport: { width: 1300, height: 820 } }); p.on('pageerror', (e) => bad.push(e.message));
+await p.goto('http://127.0.0.1:8765/aegerital/?show=map'); await p.waitForFunction(() => document.querySelector('#result dl'), null, { timeout: 30000 }); await p.waitForTimeout(2500);
+const d3 = () => p.evaluate(() => document.querySelector('#dim [data-v="3d"]').getAttribute('aria-pressed') === 'true');
+const drag = async (dy, side = 900) => { await p.mouse.move(side, 400); await p.mouse.down({ button: 'right' }); for (let i = 1; i <= 12; i++) { await p.mouse.move(side, 400 + dy * i / 12); await p.waitForTimeout(30); } await p.mouse.up({ button: 'right' }); await p.waitForTimeout(2500); };
+ok(!(await d3()), 'starts in 2D');
+await drag(-160); ok(await d3(), 'right-drag up tilts and turns on 3D: ' + p.url().split('aegerital/')[1]);
+await drag(300); ok(!(await d3()), 'tilting back flat turns 3D off: ' + p.url().split('aegerital/')[1]);
+await p.locator('#show [data-v=swipe]').click(); await p.waitForTimeout(500);
+await drag(-160, 450); ok(await d3(), 'tilting the photo side also turns on 3D');
+console.log('ISSUES', bad); await b.close();

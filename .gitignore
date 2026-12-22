@@ -1,0 +1,7 @@
+# large or derived data, rebuilt by the scripts
+work/
+out/
+bg/countries.geojson
+provera/snimak.tif*
+provera/provera.gpkg*
+__pycache__/
