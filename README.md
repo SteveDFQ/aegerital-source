@@ -14,7 +14,7 @@ The tree detection is adapted from a friend's pasture survey pipeline, used and 
 6. `build_data.py`: applies the review, writes the web layers, the strip at 3–50 m and the 1 m grid `field.png`, plus `stats.json`
 7. `build_relief.py`: the relief image
 8. `put_section.py`: fills `section.html` and writes the portfolio section
-9. `hero.sh`, `shots.sh`: portfolio images; `ui.mjs`, `page.mjs` and `tests/*.mjs`: browser checks
+9. `hero.sh`, `shots.sh`: portfolio images; `ui.mjs`, `page.mjs` and `tests/*.mjs`: browser checks (Chromium loaded by `browser.mjs`)
 
 `bg/world_bg.py` draws the old-chart world map in the portfolio margins from Natural Earth.
 

@@ -1,5 +1,5 @@
-import { createRequire } from 'module'; import fs from 'fs';
-const { chromium } = createRequire('C:/Users/Stefan/AppData/Roaming/npm/node_modules/@playwright/cli/package.json')('playwright-core');
+import fs from 'fs';
+import { chromium } from '../browser.mjs';
 const b = await chromium.launch({ channel: 'chrome', headless: true, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }), bad = [], ok = (c, t) => console.log(c ? 'ok  ' : 'FAIL', t);
 const U = 'http://127.0.0.1:8765/aegerital/';
 const p = await b.newPage({ viewport: { width: 1300, height: 820 }, acceptDownloads: true });

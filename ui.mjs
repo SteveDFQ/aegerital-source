@@ -1,6 +1,5 @@
-import { createRequire } from 'module';
-const { chromium } = createRequire('C:/Users/Stefan/AppData/Roaming/npm/node_modules/@playwright/cli/package.json')('playwright-core');
-const U = process.argv[2], O = 'C:/Users/Stefan/Documents/danube/aegerital/work/';
+import { chromium } from './browser.mjs';
+const U = process.argv[2], O = 'work/';
 const b = await chromium.launch({ channel: 'chrome', headless: true, args: ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist'] });
 const issues = [], ok = (c, t) => { console.log(c ? 'ok  ' : 'FAIL', t); if (!c) issues.push(t); };
 const open = async (w, h, q = '') => { const p = await b.newPage({ viewport: { width: w, height: h } }); p.on('pageerror', (e) => issues.push('ERR ' + e.message)); p.on('console', (m) => m.type() === 'error' && issues.push('CON ' + m.text().slice(0, 200))); p.on('response', (r) => r.status() >= 400 && issues.push(r.status() + ' ' + r.url().split('?')[0])); await p.goto(U + q, { waitUntil: 'load' }); await p.waitForTimeout(3000); return p; };

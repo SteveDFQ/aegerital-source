@@ -1,6 +1,6 @@
-import { createRequire } from 'module'; import fs from 'fs';
-const { chromium } = createRequire('C:/Users/Stefan/AppData/Roaming/npm/node_modules/@playwright/cli/package.json')('playwright-core');
-const KEY = fs.readFileSync('C:/Users/Stefan/Documents/danube/site/novisad/index.html', 'utf8').match(/KEY = '([^']+)'/)[1];
+import fs from 'fs';
+import { chromium } from '../browser.mjs';
+const KEY = fs.readFileSync(new URL('../../site/novisad/index.html', import.meta.url), 'utf8').match(/KEY = '([^']+)'/)[1];
 const b = await chromium.launch({ channel: 'chrome', headless: true }), p = await b.newPage({ viewport: { width: 900, height: 600 } }), bad = [];
 p.on('pageerror', (e) => bad.push(e.message)); p.on('console', (m) => m.type() === 'error' && bad.push(m.text().slice(0, 150)));
 await p.goto('http://127.0.0.1:8765/danube/');

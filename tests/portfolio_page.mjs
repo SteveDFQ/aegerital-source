@@ -1,5 +1,4 @@
-import { createRequire } from 'module';
-const { chromium } = createRequire('C:/Users/Stefan/AppData/Roaming/npm/node_modules/@playwright/cli/package.json')('playwright-core');
+import { chromium } from '../browser.mjs';
 const b = await chromium.launch({ channel: 'chrome', headless: true }), bad = [];
 const go = async (w, out) => { const p = await b.newPage({ viewport: { width: w, height: 900 } }); p.on('pageerror', (e) => bad.push(e.message)); p.on('response', (r) => r.status() >= 400 && bad.push(r.status() + r.url()));
   await p.goto('http://127.0.0.1:8765/'); await p.evaluate(() => document.querySelectorAll('img').forEach((i) => { i.loading = 'eager'; })); await p.waitForTimeout(2500);
@@ -8,4 +7,4 @@ const go = async (w, out) => { const p = await b.newPage({ viewport: { width: w,
   await p.screenshot({ path: 'work/' + out, fullPage: true });
   await p.locator('#novisad details.more summary').click(); await p.waitForTimeout(300); console.log('details opens:', await p.locator('#novisad details.more').evaluate((d) => d.open));
   await p.close(); };
-await go(1280, 'p2.png'); await go(390, 'p2m.png'); console.log('bad', bad); await b.close();
+await go(1280, 'p3.png'); await go(390, 'p3m.png'); console.log('bad', bad); await b.close();

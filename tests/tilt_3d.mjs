@@ -1,5 +1,4 @@
-import { createRequire } from 'module';
-const { chromium } = createRequire('C:/Users/Stefan/AppData/Roaming/npm/node_modules/@playwright/cli/package.json')('playwright-core');
+import { chromium } from '../browser.mjs';
 const b = await chromium.launch({ channel: 'chrome', headless: true }), bad = [], ok = (c, t) => console.log(c ? 'ok  ' : 'FAIL', t);
 const p = await b.newPage({ viewport: { width: 1300, height: 820 } }); p.on('pageerror', (e) => bad.push(e.message));
 await p.goto('http://127.0.0.1:8765/aegerital/?show=map'); await p.waitForFunction(() => document.querySelector('#result dl'), null, { timeout: 30000 }); await p.waitForTimeout(2500);

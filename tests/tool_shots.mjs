@@ -1,6 +1,5 @@
-import { createRequire } from 'module';
-const { chromium } = createRequire('C:/Users/Stefan/AppData/Roaming/npm/node_modules/@playwright/cli/package.json')('playwright-core');
-const b = await chromium.launch({ channel: 'chrome', headless: true }), O = 'C:/Users/Stefan/Documents/danube/site/img/';
+import { chromium } from '../browser.mjs';
+const b = await chromium.launch({ channel: 'chrome', headless: true }), O = '../site/img/';
 const p = await b.newPage({ viewport: { width: 1300, height: 820 }, deviceScaleFactor: 1.5 });
 await p.goto('http://127.0.0.1:8765/aegerital/'); await p.waitForFunction(() => document.querySelector('#result dl'), null, { timeout: 30000 }); await p.waitForTimeout(6000);
 await p.screenshot({ path: O + 'ae_tool.jpg', type: 'jpeg', quality: 84 });
