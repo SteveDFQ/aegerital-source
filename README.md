@@ -23,9 +23,9 @@ You need Python 3.13 with numpy, scipy, scikit-image, shapely, rasterio, pyproj,
 1. `fetch.py` downloads the swisstopo data for the 2 × 2 km window
 2. `mosaic.py` and `tonpy.py` join it and save it as arrays in `work/`
 3. `vectors.py` gets buildings, roads, streams and land cover from the swisstopo base map
-4. `detect.py` finds the trees, and `conif.py` tells conifers from broadleaf trees
+4. `detect.py` finds the trees, and `conif.py` measures the colour of each crown
 5. `review_points.py` picks the 100 points to check, and `make_review_project.py` builds the QGIS project for it
-6. `build_data.py` applies my corrections and writes the layers for the web map
+6. `build_data.py` applies my corrections, picks out the conifers by their dark green crowns and writes the layers for the web map. It reads the checked points from `provera/provera.gpkg`, so copy `provera/review_points.gpkg` to that name first
 7. `build_relief.py` draws the relief and the contours
 
 The web page itself is in my [portfolio repo](https://github.com/SteveDFQ/SteveDFQ.github.io/tree/main/aegerital). The other files here are for that site: its text, its pictures, the 3D trees and a few browser tests.
